@@ -1,0 +1,11 @@
+Drop your Piplup image files into this folder (assets/gifs/).
+
+Required filenames → what they're used for:
+
+  working.gif   (or .png / .webp)  →  Pomodoro timer running  (working hard)
+  happy.gif     (or .png / .webp)  →  Idle / paused / completed  (happy)
+  sleeping1.gif (or .png / .webp)  →  Short break  (quick nap)
+  chudd.gif     (or .png / .webp)  →  Long break  (big cozy nap)
+
+The app tries .gif first, then .png, then .webp — so any of those formats work.
+If a file is missing the built-in CSS Piplup animation plays instead.

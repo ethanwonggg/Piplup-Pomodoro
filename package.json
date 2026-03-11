@@ -1,0 +1,34 @@
+{
+  "name": "piplup-pomodoro",
+  "version": "1.0.0",
+  "description": "A cutesy Piplup-themed Pomodoro timer ✨💙",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.piplup.pomodoro",
+    "productName": "Piplup Pomodoro",
+    "icon": "assets/icon.png",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!node_modules/.cache"
+    ]
+  }
+}
+

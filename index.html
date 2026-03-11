@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piplup Pomodoro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Animated background (pixel bubbles only) -->
+  <div class="background" aria-hidden="true">
+    <span class="bbl b1"></span>
+    <span class="bbl b2"></span>
+    <span class="bbl b3"></span>
+    <span class="bbl b4"></span>
+    <span class="bbl b5"></span>
+    <span class="bbl b6"></span>
+    <span class="bbl b7"></span>
+    <span class="bbl b8"></span>
+  </div>
+
+  <!-- Main App -->
+  <div class="app" id="app">
+
+    <!-- Title bar (draggable) -->
+    <div class="titlebar" id="titlebar">
+      <div class="win-btns">
+        <button class="win-btn win-close"    id="btn-close"    title="Close"></button>
+        <button class="win-btn win-minimize" id="btn-minimize" title="Minimize"></button>
+      </div>
+      <span class="app-name">Piplup Pomodoro</span>
+      <span aria-hidden="true" style="width:44px;flex-shrink:0;"></span>
+    </div>
+
+    <!-- Mode Tabs — segmented control at top -->
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="pomodoro"   role="tab">pomodoro</button>
+      <button class="mode-tab"        data-mode="shortBreak" role="tab">short break</button>
+      <button class="mode-tab"        data-mode="longBreak"  role="tab">long break</button>
+    </div>
+
+    <!-- ── Timer Section ─────────────────────────────────────── -->
+    <div class="timer-section">
+
+      <!-- Piplup (focal point) -->
+      <div class="piplup-area" id="piplup-area">
+        <div class="piplup-css" id="piplup-css">
+          <svg class="pip-svg" viewBox="0 0 70 90">
+            <ellipse cx="23" cy="84" rx="9.5" ry="5"   fill="#F5B830"/>
+            <ellipse cx="47" cy="84" rx="9.5" ry="5"   fill="#F5B830"/>
+            <ellipse cx="35" cy="61" rx="22"  ry="25"  fill="#4CB8E8"/>
+            <ellipse cx="35" cy="66" rx="14"  ry="17"  fill="#DCF3FC"/>
+            <ellipse cx="13" cy="64" rx="7"   ry="15"  fill="#38A6D5" transform="rotate(-16 13 64)"/>
+            <ellipse cx="57" cy="64" rx="7"   ry="15"  fill="#38A6D5" transform="rotate(16 57 64)"/>
+            <circle  cx="35" cy="30" r="24"            fill="#4CB8E8"/>
+            <path d="M25 13 Q35 1 45 13" stroke="#38A6D5" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+            <circle cx="25" cy="26" r="8.5" fill="white"/>
+            <circle cx="45" cy="26" r="8.5" fill="white"/>
+            <circle cx="26.5" cy="27" r="5.5" fill="#111"/>
+            <circle cx="46.5" cy="27" r="5.5" fill="#111"/>
+            <circle cx="28.5" cy="24" r="2.2" fill="white"/>
+            <circle cx="48.5" cy="24" r="2.2" fill="white"/>
+            <ellipse cx="35" cy="39" rx="9" ry="6.5"   fill="#F5B830"/>
+            <line x1="26" y1="39.5" x2="44" y2="39.5" stroke="#D4980A" stroke-width="1.5"/>
+          </svg>
+          <div class="zzz-wrap" id="zzz-wrap" aria-hidden="true">
+            <span class="zzz z1">z</span>
+            <span class="zzz z2">Z</span>
+            <span class="zzz z3">Z</span>
+          </div>
+        </div>
+        <img class="piplup-gif hidden" id="piplup-gif" src="" alt="Piplup"/>
+      </div>
+
+      <!-- Timer digits -->
+      <div class="timer-display" id="timer-display">25:00</div>
+
+      <!-- Status text -->
+      <div class="status-label" id="status-label">tap play to start</div>
+
+      <!-- Horizontal progress bar -->
+      <div class="bar-wrap" id="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill" id="bar-fill"></div>
+        </div>
+      </div>
+
+    </div><!-- .timer-section -->
+
+    <!-- Control Buttons — toolbar at bottom -->
+    <div class="controls" role="toolbar" aria-label="Timer controls">
+
+      <button class="ctrl-btn" id="btn-play-pause" title="Play / Pause (Space)">
+        <span id="pp-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-reset" title="Reset (Ctrl+R)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M17.65 6.35A7.96 7.96 0 0012 4C7.58 4 4 7.58 4 12s3.58 8 8 8 8-3.58 8-8h-2c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+        </svg>
+      </button>
+
+      <button class="ctrl-btn" id="btn-mute" title="Toggle Sound (M)">
+        <span id="mute-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+      </button>
+
+    </div><!-- .controls -->
+
+  </div><!-- .app -->
+
+  <!-- Settings Panel -->
+  <div class="settings-overlay hidden" id="settings-overlay" role="dialog" aria-modal="true">
+    <div class="settings-panel" id="settings-panel">
+
+      <div class="settings-header">
+        <h2 class="settings-title">Settings</h2>
+        <button class="s-close-btn" id="settings-close" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="s-section">
+        <h3 class="s-section-title">Timer duration (minutes)</h3>
+        <div class="s-item">
+          <label for="set-pomo">Pomodoro</label>
+          <input type="number" id="set-pomo" value="25" min="1" max="99">
+        </div>
+        <div class="s-item">
+          <label for="set-short">Short break</label>
+          <input type="number" id="set-short" value="5" min="1" max="60">
+        </div>
+        <div class="s-item">
+          <label for="set-long">Long break</label>
+          <input type="number" id="set-long" value="15" min="1" max="99">
+        </div>
+      </div>
+
+      <div class="s-section">
+        <h3 class="s-section-title">Options</h3>
+        <div class="s-item s-toggle-row">
+          <label>Auto-start next session</label>
+          <label class="toggle">
+            <input type="checkbox" id="set-autostart">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="s-item s-toggle-row">
+          <label>Notifications</label>
+          <label class="toggle">
+            <input type="checkbox" id="set-notifs" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="s-item s-toggle-row">
+          <label>Dark mode</label>
+          <label class="toggle">
+            <input type="checkbox" id="set-dark">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="save-btn" id="btn-save">Save</button>
+
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
